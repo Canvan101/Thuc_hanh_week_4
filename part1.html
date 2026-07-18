@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <!-- Cung cấp hướng dẫn cho trình duyệt về kích thước và tỷ lệ trang (Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư Viện Ảnh Tương Tác</title>
+   <link rel="stylesheet" href="part1.css">
+   <script src="part1.js"></script>
+</head>
+<body>
+
+    <h1>Thư Viện Ảnh Tương Tác Của Tôi</h1>
+    
+    <!-- Khung hiển thị ảnh lớn (sẽ thay đổi bằng JavaScript) -->
+    <div id="gallery-preview" id="preview-box">
+        Di chuột hoặc Tab vào các ảnh bên dưới để xem chi tiết
+    </div>
+
+    <!-- Danh sách các hình ảnh nhỏ -->
+    <div class="gallery-grid">
+        
+        <figure onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
+            <img src="https://i.postimg.cc/hPFtFGwr/nui.jpg" alt="Núi tuyết hùng vĩ">
+            <figcaption>Núi tuyết</figcaption>
+        </figure>
+
+        <figure onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
+            <img src="https://i.postimg.cc/PfWHfg1m/pic5.jpg" alt="Công viên ngập nắng">
+            <figcaption> Công viên ngập nắng</figcaption>
+        </figure>
+
+        <figure onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
+            <img src="https://i.postimg.cc/RC7RTyDZ/lebron-james-black.jpg" alt="Siêu tuyển thủ NBA">
+            <figcaption>Lebron Jame</figcaption>
+        </figure>
+
+        <figure onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
+            <img src="https://i.postimg.cc/GhnYm5jS/la-phong-016.webp" alt="Ngân hà lĩnh chủ">
+            <figcaption>La Phong</figcaption>
+        </figure>
+
+    </div>
+
+    <script>
+        // Sự kiện Tải trang (window.onload): Tự động thêm thuộc tính tabindex
+        window.onload = function() {
+            console.log("Trang đã tải xong. Đang tự động thêm tabindex...");
+            
+            // Tìm tất cả các thẻ <figure> trong thư viện
+            const figures = document.querySelectorAll('.gallery-grid figure');
+            
+            // Duyệt qua từng thẻ và gán thuộc tính tabindex = "0"
+            figures.forEach(function(item) {
+                item.setAttribute('tabindex', '0');
+            });
+        };
+
+        // Hàm xử lý khi Di chuột VÀO hoặc Nhấn Tab (Focus) VÀO ảnh nhỏ
+        function upDate(previewPic) {
+            // Lấy thẻ <img> bên trong thẻ <figure> đang tương tác
+            const imageElement = previewPic.querySelector('img');
+            
+            // Lấy link ảnh (src) và nội dung văn bản thay thế (alt)
+            const imageSrc = imageElement.getAttribute('src');
+            const imageAlt = imageElement.getAttribute('alt');
+            
+            // Lấy khung hiển thị ảnh lớn
+            const previewBox = document.getElementById('gallery-preview');
+            
+            // Thay đổi ảnh nền và chữ hiển thị của khung ảnh lớn
+            previewBox.style.backgroundImage = "url('" + imageSrc + "')";
+            previewBox.textContent = imageAlt;
+        }
+
+        // Hàm xử lý khi Di chuột RA hoặc Tab RỜI KHỎI (Blur) ảnh nhỏ
+        function unDo() {
+            const previewBox = document.getElementById('gallery-preview');
+            
+            // Trả khung hiển thị ảnh lớn về trạng thái ban đầu
+            previewBox.style.backgroundImage = "url('')";
+            previewBox.textContent = "Di chuột hoặc Tab vào các ảnh bên dưới để xem chi tiết";
+        }
+    </script>
+
+</body>
+</html>

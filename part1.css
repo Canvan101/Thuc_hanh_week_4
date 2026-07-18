@@ -1,0 +1,87 @@
+* {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        /* KHU VỰC HIỂN THỊ ẢNH LỚN (PREVIEW BOX) */
+        #gallery-preview {
+            width: 100%;
+            max-width: 650px;
+            height: 380px;
+            margin: 0 auto 40px auto;
+            border: 6px solid #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            background-color: #e4e6eb;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            
+            /* Căn giữa dòng chữ hướng dẫn bên trong */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #65676b;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+            transition: all 0.3s ease;
+        }
+
+        /* KHU VỰC LƯỚI CHỨA ẢNH NHỎ (RESPONSIVE GRID) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        /* ĐỊNH DẠNG KHỐI FIGURE */
+        figure {
+            margin: 0;
+            background-color: #ffffff;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            padding: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.25s ease-in-out;
+        }
+
+        /* GIỚI HẠN KÍCH THƯỚC ẢNH NHỎ (Sửa lỗi ảnh bị to tràn màn hình) */
+        figure img {
+            width: 100%;
+            height: 140px; /* Cố định chiều cao ảnh nhỏ để lưới đều nhau */
+            object-fit: cover; /* Cắt ảnh vừa vặn không bị méo */
+            border-radius: 4px;
+            display: block;
+        }
+
+        figcaption {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #4f5052;
+        }
+
+        /* TƯƠNG TÁC ĐẠT CHUẨN ACCESSIBILITY (HOVER & FOCUS) */
+        figure:hover, figure:focus {
+            transform: translateY(-5px);
+            border-color: #0066cc;
+            box-shadow: 0 8px 16px rgba(0,102,204,0.2);
+            outline: 3px solid #0066cc; /* Đường viền rõ nét khi bấm Tab */
+            outline-offset: 2px;
+        }
